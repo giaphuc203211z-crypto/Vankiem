@@ -1,0 +1,26 @@
+name: Build EcozSkill
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare source
+        run: |
+          if [ ! -f pom.xml ]; then
+            for z in *.zip; do
+              [ -f "$z" ] && unzip -o -q "$z" -d _src
+            done
+          fi
+          POM=$(find . -name pom.xml -not -path './.git/*' | head -n 1)
+          if
